@@ -6,6 +6,7 @@ namespace GetStream\Unit;
 
 use DateTime;
 use GetStream\StreamChat\Client;
+use GetStream\StreamChat\StreamException;
 use PHPUnit\Framework\TestCase;
 
 class ClientTest extends TestCase
@@ -64,6 +65,12 @@ class ClientTest extends TestCase
         $payload = $this->decodeJwtPayload($token);
         $this->assertTrue(array_key_exists("exp", $payload));
         $this->assertSame($payload['exp'], $expires);
+    }
+
+    public function testCreateTokenRequiresUserId()
+    {
+        $this->expectException(StreamException::class);
+        $this->client->createToken("");
     }
 
     private function decodeJwtPayload($jwt): array
