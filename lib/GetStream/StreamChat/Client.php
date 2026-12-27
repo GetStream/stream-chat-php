@@ -216,6 +216,11 @@ class Client
      */
     public function createToken(string $userId, ?int $expiration = null, ?int $issuedAt = null): string
     {
+        // A token whose user_id is empty is not a user token.
+        if ($userId === '') {
+            throw new StreamException("userId must not be empty");
+        }
+
         $payload = ['user_id' => $userId];
 
         if ($expiration !== null) {
