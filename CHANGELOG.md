@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.19.1](https://github.com/GetStream/stream-chat-php/compare/3.19.0...3.19.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a user token ([#188](https://github.com/GetStream/stream-chat-php/issues/188)) ([ca2e48f](https://github.com/GetStream/stream-chat-php/commit/ca2e48ff884d106b3c2f50b282c8ced8d92137ae))
+
 ## [3.19.0](https://github.com/GetStream/stream-chat-php/compare/3.18.0...3.19.0) (2026-11-17)
 
 
